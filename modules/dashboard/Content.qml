@@ -6,6 +6,7 @@ import Quickshell
 import Caelestia
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Plugins
 import qs.components
 import qs.components.filedialog
 
@@ -42,7 +43,17 @@ Item {
                 enabled: Config.dashboard.showWeather
             }
         ];
-        return allTabs.filter(tab => tab.enabled);
+
+        // Plugin tabs come after the built in ones, one per enabled dashboard-tab entry point
+        const pluginTabs = Plugins.entryPoints(EntryPointType.DashboardTab).map(entryPoint => ({
+                    component: pluginTabComponent,
+                    entryPoint,
+                    iconName: entryPoint.properties.icon || entryPoint.plugin?.icon || "extension",
+                    text: entryPoint.properties.name || entryPoint.plugin?.name || "",
+                    enabled: true
+                }));
+
+        return [...allTabs, ...pluginTabs].filter(tab => tab.enabled);
     }
 
     readonly property real nonAnimWidth: dashboardTabs.length > 0 ? view.implicitWidth + viewWrapper.anchors.margins * 2 : 0
@@ -145,6 +156,10 @@ Item {
                         Layout.alignment: Qt.AlignTop
 
                         sourceComponent: modelData.component
+                        onLoaded: {
+                            if (modelData.entryPoint)
+                                (item as EntryPointLoader).entryPoint = modelData.entryPoint;
+                        }
 
                         Component.onCompleted: active = Qt.binding(() => {
                             if (index === view.currentIndex)
@@ -184,6 +199,12 @@ Item {
                 id: weatherComponent
 
                 WeatherTab {}
+            }
+
+            Component {
+                id: pluginTabComponent
+
+                EntryPointLoader {}
             }
 
             Behavior on contentX {
