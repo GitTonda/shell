@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Services.SystemTray
 import Caelestia.Config
+import Caelestia.Plugins
 import qs.components
 import qs.services
 import qs.modules.bar.popouts.kblayout
@@ -155,6 +156,23 @@ Item {
                         popouts: root.popouts
                         trayItem: trayMenu.modelData.menu // qmllint disable incompatible-type
                     }
+                }
+            }
+        }
+
+        Repeater {
+            model: ScriptModel {
+                values: Plugins.entryPoints(EntryPointType.BarPopout) as Array
+            }
+
+            Popout {
+                id: entryPointPopout
+
+                required property pluginEntryPoint modelData
+
+                name: modelData.properties.entry
+                sourceComponent: EntryPointLoader {
+                    entryPoint: entryPointPopout.modelData
                 }
             }
         }
