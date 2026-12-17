@@ -170,7 +170,7 @@ Item {
 
                 required property pluginEntryPoint modelData
 
-                name: modelData.properties.entry
+                name: String(modelData.properties.entry).toLowerCase()
                 sourceComponent: EntryPointLoader {
                     entryPoint: entryPointPopout.modelData
                 }
