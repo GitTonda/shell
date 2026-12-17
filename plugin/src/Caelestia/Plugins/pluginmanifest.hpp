@@ -9,7 +9,7 @@
 
 #include "entrypoint.hpp"
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 class SettingsObject;
 
@@ -37,7 +37,7 @@ class PluginManifest : public QObject {
 
     // Other props. The directory is the manifest's identity and never changes.
     Q_PROPERTY(QString dir READ dir CONSTANT)
-    Q_PROPERTY(QList<caelestia::plugins::EntryPoint> entryPoints READ entryPoints NOTIFY entryPointsChanged)
+    Q_PROPERTY(QList<caelestia::shell::plugins::EntryPoint> entryPoints READ entryPoints NOTIFY entryPointsChanged)
     Q_PROPERTY(bool valid READ valid NOTIFY validChanged)
     Q_PROPERTY(QString error READ error NOTIFY errorChanged)
     Q_PROPERTY(bool enabled READ enabled NOTIFY enabledChanged)
@@ -54,7 +54,7 @@ class PluginManifest : public QObject {
     // Settings
     Q_PROPERTY(QString settingsSource READ settingsSource NOTIFY settingsSourceChanged)
     Q_PROPERTY(QString settingsUiSource READ settingsUiSource NOTIFY settingsUiSourceChanged)
-    Q_PROPERTY(caelestia::plugins::SettingsObject* settings READ settings NOTIFY settingsChanged)
+    Q_PROPERTY(caelestia::shell::plugins::SettingsObject* settings READ settings NOTIFY settingsChanged)
 
 public:
     PluginManifest(const QString& dir, const QString& path, QObject* parent = nullptr);
@@ -178,4 +178,4 @@ private:
     bool m_settingsDirty = false;
 };
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

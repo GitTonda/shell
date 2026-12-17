@@ -10,7 +10,7 @@
 
 #include "entrypoint.hpp"
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 class PluginManifest;
 
@@ -19,14 +19,14 @@ class EntryPointLoader : public QQuickItem {
     QML_ELEMENT
 
     // The entry point to load
-    Q_PROPERTY(caelestia::plugins::EntryPoint entryPoint READ entryPoint WRITE setEntryPoint RESET resetEntryPoint
+    Q_PROPERTY(caelestia::shell::plugins::EntryPoint entryPoint READ entryPoint WRITE setEntryPoint RESET resetEntryPoint
             NOTIFY entryPointChanged)
     // The URL to load. Defaults to the entry point's source resolved against its plugin at the
     // plugin's current generation, so it changes, and the loader reloads, on every plugin edit.
     Q_PROPERTY(QString source READ source WRITE setSource NOTIFY sourceChanged)
     // The loaded object, null until it has finished loading
     Q_PROPERTY(QObject* item READ item NOTIFY itemChanged)
-    Q_PROPERTY(caelestia::plugins::EntryPointLoader::Status status READ status NOTIFY statusChanged)
+    Q_PROPERTY(caelestia::shell::plugins::EntryPointLoader::Status status READ status NOTIFY statusChanged)
 
 public:
     enum Status {
@@ -91,4 +91,4 @@ private:
     bool m_complete = false;
 };
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

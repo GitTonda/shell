@@ -5,7 +5,7 @@
 
 #include "settingmeta.hpp"
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 SettingsObject::SettingsObject(QObject* parent)
     : QObject(parent) {}
@@ -120,4 +120,4 @@ void SettingsObject::connectNotifiers() {
     }
 }
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

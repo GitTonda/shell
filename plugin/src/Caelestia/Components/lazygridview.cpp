@@ -72,7 +72,7 @@ void integrateSpring(qreal& value, qreal& velocity, qreal target, double natural
 
 } // namespace
 
-namespace caelestia::components {
+namespace caelestia::shell::components {
 
 // --- LazyGridViewAttached ---
 
@@ -1468,4 +1468,4 @@ void LazyGridView::onModelReset() {
     resetContent();
 }
 
-} // namespace caelestia::components
+} // namespace caelestia::shell::components

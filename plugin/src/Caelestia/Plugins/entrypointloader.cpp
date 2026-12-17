@@ -11,7 +11,7 @@
 
 Q_LOGGING_CATEGORY(lcEntryPointLoader, "caelestia.plugins.loader", QtInfoMsg)
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 EntryPointLoader::EntryPointLoader(QQuickItem* parent)
     : QQuickItem(parent) {
@@ -256,4 +256,4 @@ QVariantMap EntryPointLoader::injectedProperties(const QObject* object) const {
     return properties;
 }
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

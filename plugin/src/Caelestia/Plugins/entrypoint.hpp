@@ -6,7 +6,7 @@
 #include <qstring.h>
 #include <qvariant.h>
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 class PluginManifest;
 
@@ -36,13 +36,13 @@ class EntryPoint {
     QML_VALUE_TYPE(pluginEntryPoint)
 
     // Required metadata
-    Q_PROPERTY(caelestia::plugins::EntryPointType::Type type MEMBER m_type)
+    Q_PROPERTY(caelestia::shell::plugins::EntryPointType::Type type MEMBER m_type)
 
     // As declared, i.e. relative to the plugin directory and without a generation. The loadable
     // URL is derived at use time via PluginManifest::sourceUrl, never stored.
     Q_PROPERTY(QString source MEMBER m_source)
 
-    Q_PROPERTY(caelestia::plugins::PluginManifest* plugin MEMBER m_plugin)
+    Q_PROPERTY(caelestia::shell::plugins::PluginManifest* plugin MEMBER m_plugin)
     Q_PROPERTY(QVariantMap properties MEMBER m_properties)
 
 public:
@@ -66,4 +66,4 @@ private:
     QString m_error;
 };
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

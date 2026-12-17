@@ -2,7 +2,7 @@
 
 #include "settingsobject.hpp"
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 Q_LOGGING_CATEGORY(lcPluginSettings, "caelestia.plugins.settings", QtInfoMsg)
 
@@ -23,4 +23,4 @@ QString SettingMeta::key() const {
     return m_key;
 }
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

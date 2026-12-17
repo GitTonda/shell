@@ -7,7 +7,7 @@
 
 Q_LOGGING_CATEGORY(lcPluginSeal, "caelestia.plugins.seal", QtInfoMsg)
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 namespace {
 
@@ -87,4 +87,4 @@ QUrl PluginUrlInterceptor::intercept(const QUrl& url, DataType type) {
     return url;
 }
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

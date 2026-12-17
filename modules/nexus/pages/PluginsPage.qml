@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Caelestia.Components
 import Caelestia.Config
+import Caelestia.I18n
 import qs.components
 import qs.components.controls
 import qs.services
@@ -18,7 +19,7 @@ PageBase {
     //     nState.openSubPage(1);
     // }
 
-    title: qsTr("Plugins")
+    title: Tr.tr("Plugins")
     maxWidth: Tokens.sizes.nexus.maxContentWidth * 2
     horizontalPadding: Tokens.padding.extraLarge
 
@@ -33,7 +34,7 @@ PageBase {
         //     Layout.topMargin: Tokens.spacing.large
         //     Layout.alignment: Qt.AlignHCenter
         //     visible: root.allPlugins.length === 0
-        //     text: qsTr("No plugins found in %1").arg("~/.config/caelestia/plugins")
+        //     text: Tr.tr("No plugins found in %1").arg("~/.config/caelestia/plugins")
         //     color: Colours.palette.m3outline
         //     font: Tokens.font.body.medium
         // }
@@ -41,7 +42,7 @@ PageBase {
         // Installed
         SectionHeader {
             first: true
-            text: qsTr("Installed plugins")
+            text: Tr.tr("Installed plugins")
             color: Colours.palette.m3onSurface
             font: Tokens.font.title.medium
         }
@@ -60,7 +61,7 @@ PageBase {
 
         // Store
         SectionHeader {
-            text: qsTr("Browse plugins")
+            text: Tr.tr("Browse plugins")
             color: Colours.palette.m3onSurface
             font: Tokens.font.title.medium
         }
@@ -87,7 +88,7 @@ PageBase {
         //         last: index === root.enabledList.length - 1
         //         icon: modelData.icon || "extension"
         //         label: modelData.name
-        //         status: qsTr("%1 · v%2").arg(modelData.author).arg(modelData.version)
+        //         status: Tr.tr("%1 · v%2").arg(modelData.author).arg(modelData.version)
         //         onClicked: root.openPlugin(modelData)
         //     }
         // }
@@ -95,7 +96,7 @@ PageBase {
         // // Available
         // SectionHeader {
         //     visible: root.availableList.length
-        //     text: qsTr("Available")
+        //     text: Tr.tr("Available")
         // }
 
         // Repeater {
@@ -109,7 +110,7 @@ PageBase {
         //         last: index === root.availableList.length - 1
         //         icon: "extension_off"
         //         label: modelData.name
-        //         status: qsTr("%1 · v%2").arg(modelData.author).arg(modelData.version)
+        //         status: Tr.tr("%1 · v%2").arg(modelData.author).arg(modelData.version)
         //         onClicked: root.openPlugin(modelData)
         //     }
         // }
@@ -117,7 +118,7 @@ PageBase {
         // // Issues
         // SectionHeader {
         //     visible: root.issueList.length
-        //     text: qsTr("Issues")
+        //     text: Tr.tr("Issues")
         // }
 
         // Repeater {
@@ -202,7 +203,7 @@ PageBase {
 
         implicitHeight: heroWrapper.implicitHeight + detailLayout.implicitHeight + detailLayout.anchors.topMargin + detailLayout.anchors.margins
 
-        StyledClippingRect {
+        ClipRect {
             id: heroWrapper
 
             anchors.left: parent.left
@@ -258,7 +259,7 @@ PageBase {
             StyledText {
                 Layout.topMargin: -parent.spacing / 2
                 Layout.fillWidth: true
-                text: qsTr("By %1").arg(plugin.modelData.author)
+                text: Tr.tr("By %1").arg(plugin.modelData.author)
                 color: Colours.palette.m3outline
                 font: Tokens.font.body.small
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -317,7 +318,7 @@ PageBase {
                         isRound: true
                         shapeMorph: true
                         fillWidth: true
-                        text: qsTr("Install")
+                        text: Tr.tr("Install")
                         font: Tokens.font.body.builders.small.width(110).build()
                     }
 

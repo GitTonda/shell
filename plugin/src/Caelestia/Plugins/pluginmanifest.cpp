@@ -17,7 +17,7 @@
 #define CAELESTIA_VERSION ""
 #endif
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 namespace {
 
@@ -392,4 +392,4 @@ void PluginManifest::setConflicts(const QStringList& dirs) {
         emit validChanged();
 }
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

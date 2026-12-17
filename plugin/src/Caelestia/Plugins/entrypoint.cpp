@@ -1,6 +1,6 @@
 #include "entrypoint.hpp"
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 namespace {
 
@@ -66,4 +66,4 @@ QString EntryPoint::error() const {
     return m_error;
 }
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

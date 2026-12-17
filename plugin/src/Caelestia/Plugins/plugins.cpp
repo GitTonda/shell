@@ -17,7 +17,7 @@
 
 Q_LOGGING_CATEGORY(lcPlugins, "caelestia.plugins", QtInfoMsg)
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 namespace {
 
@@ -531,4 +531,4 @@ void Plugins::onWatchEvent(const QString& path) {
     m_reloadTimer->start();
 }
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

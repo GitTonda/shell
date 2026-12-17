@@ -8,7 +8,7 @@
 #include <qregularexpression.h>
 #include <qurl.h>
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 namespace {
 
@@ -250,4 +250,4 @@ void PluginModule::registerTypes(int generation) const {
     }
 }
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

@@ -197,7 +197,7 @@ ColumnLayout {
 
                     EntryPointLoader {
                         entryPoint: {
-                            const id = pluginEntryWrapper.modelData.id;
+                            const id = pluginEntryWrapper.entryId;
                             const entry = Plugins.entryPoints(EntryPointType.BarEntry).find(e => e.properties.name === id);
                             if (!entry)
                                 console.warn(logCat, "No plugin entry point found for", id);

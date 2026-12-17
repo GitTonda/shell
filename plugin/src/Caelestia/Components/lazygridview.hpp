@@ -11,7 +11,7 @@
 #include <qrect.h>
 #include <qvector.h>
 
-namespace caelestia::components {
+namespace caelestia::shell::components {
 
 class LazyGridViewAttached : public QObject {
     Q_OBJECT
@@ -354,4 +354,4 @@ private:
     QList<QMetaObject::Connection> m_modelConnections;
 };
 
-} // namespace caelestia::components
+} // namespace caelestia::shell::components

@@ -6,7 +6,7 @@
 #include <qqmlproperty.h>
 #include <qqmlpropertyvaluesource.h>
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 Q_DECLARE_LOGGING_CATEGORY(lcPluginSettings)
 
@@ -24,7 +24,7 @@ class SettingMeta : public QObject, public QQmlPropertyValueSource {
     Q_PROPERTY(QString description MEMBER m_description NOTIFY changed)
     Q_PROPERTY(QString icon MEMBER m_icon NOTIFY changed)
     Q_PROPERTY(bool disabled MEMBER m_disabled NOTIFY changed)
-    Q_PROPERTY(caelestia::plugins::SettingMeta::InputType inputType MEMBER m_inputType NOTIFY changed)
+    Q_PROPERTY(caelestia::shell::plugins::SettingMeta::InputType inputType MEMBER m_inputType NOTIFY changed)
 
     // Numeric metadata
     Q_PROPERTY(qreal min MEMBER m_min NOTIFY changed)
@@ -78,4 +78,4 @@ private:
     QStringList m_optionIcons;
 };
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

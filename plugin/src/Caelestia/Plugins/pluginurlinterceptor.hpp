@@ -9,7 +9,7 @@
 
 Q_DECLARE_LOGGING_CATEGORY(lcPluginSeal)
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 // Blocks QML implicit imports so plugin authors are forced to import the generated module explicitly.
 // This works by intercepting all qmldir lookups and redirecting them to an empty qmldir instead.
@@ -38,4 +38,4 @@ private:
     const QUrl m_seal;
 };
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

@@ -15,7 +15,7 @@
 #include "pluginmanifest.hpp"
 #include "pluginmodule.hpp"
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 class PluginUrlInterceptor;
 
@@ -70,7 +70,7 @@ public:
     [[nodiscard]] int entryPointsRevision() const;
 
     // Flattened entry points of the given type across all enabled + valid plugins.
-    Q_INVOKABLE QList<EntryPoint> __entryPoints(caelestia::plugins::EntryPointType::Type type) const;
+    Q_INVOKABLE QList<caelestia::shell::plugins::EntryPoint> __entryPoints(caelestia::shell::plugins::EntryPointType::Type type) const;
 
     Q_INVOKABLE void setPluginEnabled(const QString& pluginId, bool enabled);
     Q_INVOKABLE void reload();
@@ -154,4 +154,4 @@ private:
     int m_generationCounter = 0;
 };
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

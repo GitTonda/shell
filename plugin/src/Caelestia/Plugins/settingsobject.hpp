@@ -5,7 +5,7 @@
 #include <qqmlintegration.h>
 #include <qqmlparserstatus.h>
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 class SettingMeta;
 
@@ -29,7 +29,7 @@ public:
     [[nodiscard]] Q_INVOKABLE QStringList keys() const;
 
     void registerMeta(const QString& property, SettingMeta* meta);
-    [[nodiscard]] Q_INVOKABLE caelestia::plugins::SettingMeta* metaFor(const QString& property) const;
+    [[nodiscard]] Q_INVOKABLE caelestia::shell::plugins::SettingMeta* metaFor(const QString& property) const;
 
 signals:
     void changed();
@@ -45,4 +45,4 @@ private:
     QHash<QString, SettingMeta*> m_meta;
 };
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins

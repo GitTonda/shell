@@ -6,7 +6,7 @@
 #include <qstring.h>
 #include <qstringlist.h>
 
-namespace caelestia::plugins {
+namespace caelestia::shell::plugins {
 
 // A single QML type discovered in a plugin's directory tree.
 struct PluginModuleType {
@@ -70,4 +70,4 @@ private:
     QByteArray m_fingerprint;
 };
 
-} // namespace caelestia::plugins
+} // namespace caelestia::shell::plugins
