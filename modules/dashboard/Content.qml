@@ -19,24 +19,28 @@ Item {
     readonly property var dashboardTabs: {
         const allTabs = [
             {
+                key: "dashboard",
                 component: dashComponent,
                 iconName: "dashboard",
                 text: Tr.tr("Dashboard"),
                 enabled: Config.dashboard.showDashboard
             },
             {
+                key: "media",
                 component: mediaComponent,
                 iconName: "queue_music",
                 text: Tr.tr("Media"),
                 enabled: Config.dashboard.showMedia
             },
             {
+                key: "performance",
                 component: performanceComponent,
                 iconName: "speed",
                 text: Tr.tr("Performance"),
                 enabled: Config.dashboard.showPerformance
             },
             {
+                key: "weather",
                 component: weatherComponent,
                 iconName: "cloud",
                 text: Tr.tr("Weather"),
@@ -46,6 +50,7 @@ Item {
 
         // Plugin tabs come after the built in ones, one per enabled dashboard-tab entry point
         const pluginTabs = Plugins.entryPoints(EntryPointType.DashboardTab).map(entryPoint => ({
+                    key: `plugin:${entryPoint.plugin?.id}:${entryPoint.source}`,
                     component: pluginTabComponent,
                     entryPoint,
                     iconName: entryPoint.properties.icon || entryPoint.plugin?.icon || "extension",
@@ -139,6 +144,10 @@ Item {
                     id: repeater
 
                     model: ScriptModel {
+                        // Tabs are rebuilt as new objects whenever the list re-evaluates (plugins
+                        // reloading, config changes); match them by key so panes are kept, not
+                        // recreated, which would leave the view sized to a destroyed pane
+                        objectProp: "key"
                         values: root.dashboardTabs
                     }
 

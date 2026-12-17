@@ -43,6 +43,7 @@ Item {
 
         Repeater {
             model: ScriptModel {
+                objectProp: "key"
                 values: root.tabs
             }
 
