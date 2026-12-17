@@ -189,6 +189,13 @@ void Plugins::loadConfig() {
         return;
     }
 
+    // Valid JSON that is not an object (e.g. `[]`) would otherwise read as an empty config and
+    // wipe the in memory state, which the next save then writes over the real file.
+    if (!doc.isObject()) {
+        qCWarning(lcPlugins) << "Ignoring" << m_configPath << "- expected a JSON object at the top level";
+        return;
+    }
+
     const auto obj = doc.object();
 
     QStringList enabled;
