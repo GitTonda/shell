@@ -6,6 +6,7 @@ import Quickshell
 import Caelestia.Components
 import Caelestia.Config
 import Caelestia.I18n
+import Caelestia.Plugins
 import qs.components
 import qs.components.controls
 import qs.services
@@ -14,10 +15,27 @@ import qs.modules.nexus.common
 PageBase {
     id: root
 
-    // function openPlugin(plugin: PluginManifest): void {
-    //     nState.selectedPlugin = plugin;
-    //     nState.openSubPage(1);
-    // }
+    // Every plugin found on disk, enabled or not, as plain objects for the grid
+    // Plugins.plugins only changes when the set of plugins does, so also depend on the enabled
+    // list and the revision (bumped on reparse) to pick up enable toggles and manifest edits
+    readonly property var installedPlugins: Plugins.entryPointsRevision < 0 || Plugins.enabled.length < 0 ? [] : Plugins.plugins.map(p => ({
+                id: p.id,
+                name: p.name || p.id,
+                author: p.author,
+                version: p.version,
+                icon: p.icon,
+                description: p.description,
+                error: p.error,
+                valid: p.valid,
+                enabled: p.enabled,
+                manifest: p,
+                installed: true
+            }))
+
+    function openPlugin(plugin: PluginManifest): void {
+        nState.selectedPlugin = plugin;
+        nState.openSubPage(1);
+    }
 
     title: Tr.tr("Plugins")
     maxWidth: Tokens.sizes.nexus.maxContentWidth * 2
@@ -29,16 +47,6 @@ PageBase {
         width: root.cappedWidth
         spacing: Tokens.spacing.extraSmall / 2
 
-        // // Empty state
-        // StyledText {
-        //     Layout.topMargin: Tokens.spacing.large
-        //     Layout.alignment: Qt.AlignHCenter
-        //     visible: root.allPlugins.length === 0
-        //     text: Tr.tr("No plugins found in %1").arg("~/.config/caelestia/plugins")
-        //     color: Colours.palette.m3outline
-        //     font: Tokens.font.body.medium
-        // }
-
         // Installed
         SectionHeader {
             first: true
@@ -47,35 +55,22 @@ PageBase {
             font: Tokens.font.title.medium
         }
 
-        PluginGrid {
-            plugins: Array.from({
-                length: 4
-            }, () => ({
-                        name: "Example plugin",
-                        author: "sora",
-                        description: "An example of a plugin. Some long text to test wrapping, blah blah blah. :adodead:",
-                        tags: ["example", "tag", "something"],
-                        installed: true
-                    }))
-        }
-
-        // Store
-        SectionHeader {
-            text: Tr.tr("Browse plugins")
-            color: Colours.palette.m3onSurface
-            font: Tokens.font.title.medium
+        // Empty state
+        StyledText {
+            Layout.topMargin: Tokens.spacing.large
+            Layout.alignment: Qt.AlignHCenter
+            visible: root.installedPlugins.length === 0
+            text: Tr.tr("No plugins found in %1").arg("~/.local/share/caelestia/plugins")
+            color: Colours.palette.m3outline
+            font: Tokens.font.body.medium
         }
 
         PluginGrid {
-            plugins: Array.from({
-                length: 30
-            }, () => ({
-                        name: "Example plugin",
-                        author: "sora",
-                        description: "An example of a plugin. Some long text to test wrapping, blah blah blah. :adodead:",
-                        tags: ["example", "tag", "something"]
-                    }))
+            visible: root.installedPlugins.length > 0
+            plugins: root.installedPlugins
         }
+
+        // TODO: browse section once there is a plugin registry to install from
 
         // Repeater {
         //     model: root.enabledList
@@ -215,7 +210,7 @@ PageBase {
 
             MaterialIcon {
                 anchors.centerIn: parent
-                text: "image"
+                text: plugin.modelData.icon || "extension"
                 color: Colours.palette.m3outline
                 fontStyle: Tokens.font.icon.extraLarge
                 opacity: 1 - heroImage.opacity
@@ -259,7 +254,7 @@ PageBase {
             StyledText {
                 Layout.topMargin: -parent.spacing / 2
                 Layout.fillWidth: true
-                text: Tr.tr("By %1").arg(plugin.modelData.author)
+                text: plugin.modelData.version ? Tr.tr("By %1 · v%2").arg(plugin.modelData.author).arg(plugin.modelData.version) : Tr.tr("By %1").arg(plugin.modelData.author)
                 color: Colours.palette.m3outline
                 font: Tokens.font.body.small
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -269,7 +264,7 @@ PageBase {
                 Layout.topMargin: Tokens.spacing.extraSmall
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                text: plugin.modelData.description.repeat(Math.round(Math.random()) + 1)
+                text: plugin.modelData.description ?? ""
                 color: Colours.palette.m3onSurfaceVariant
                 font: Tokens.font.body.small
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
@@ -281,7 +276,7 @@ PageBase {
                 spacing: Tokens.spacing.extraSmall
 
                 Repeater {
-                    model: plugin.modelData.tags
+                    model: plugin.modelData.tags ?? []
 
                     StyledRect {
                         required property string modelData
@@ -301,6 +296,44 @@ PageBase {
                             font: Tokens.font.label.small
                         }
                     }
+                }
+            }
+
+            StyledText {
+                Layout.fillWidth: true
+                visible: text.length > 0
+                text: plugin.modelData.error ?? ""
+                color: Colours.palette.m3error
+                font: Tokens.font.body.small
+                wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+            }
+
+            ButtonRow {
+                Layout.topMargin: Tokens.spacing.medium
+                Layout.fillWidth: true
+
+                visible: plugin.isInstalled
+                spacing: Tokens.spacing.extraSmall
+
+                TextButton {
+                    isRound: true
+                    shapeMorph: true
+                    fillWidth: true
+                    isToggle: true
+                    checked: plugin.modelData.enabled ?? false
+                    disabled: !(plugin.modelData.valid ?? false) && !checked
+                    text: checked ? Tr.tr("Enabled") : Tr.tr("Disabled")
+                    font: Tokens.font.body.builders.small.width(110).build()
+                    onClicked: Plugins.setPluginEnabled(plugin.modelData.id, !checked)
+                }
+
+                IconButton {
+                    isRound: true
+                    shapeMorph: true
+                    icon: "settings"
+                    type: IconButton.Tonal
+                    implicitWidth: implicitHeight + Tokens.padding.small * 2
+                    onClicked: root.openPlugin(plugin.modelData.manifest)
                 }
             }
 
