@@ -19,8 +19,8 @@ class EntryPointLoader : public QQuickItem {
     QML_ELEMENT
 
     // The entry point to load
-    Q_PROPERTY(caelestia::shell::plugins::EntryPoint entryPoint READ entryPoint WRITE setEntryPoint RESET resetEntryPoint
-            NOTIFY entryPointChanged)
+    Q_PROPERTY(caelestia::shell::plugins::EntryPoint entryPoint READ entryPoint WRITE setEntryPoint RESET
+            resetEntryPoint NOTIFY entryPointChanged)
     // The URL to load. Defaults to the entry point's source resolved against its plugin at the
     // plugin's current generation, so it changes, and the loader reloads, on every plugin edit.
     Q_PROPERTY(QString source READ source WRITE setSource NOTIFY sourceChanged)

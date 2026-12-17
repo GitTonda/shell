@@ -1,12 +1,13 @@
 #include "lazygridview.hpp"
 
-#include <algorithm>
-#include <cmath>
 #include <qpoint.h>
 #include <qpropertyanimation.h>
 #include <qqmlcontext.h>
 #include <qset.h>
 #include <qtimer.h>
+
+#include <algorithm>
+#include <cmath>
 
 namespace {
 
@@ -424,7 +425,7 @@ qreal LazyGridView::delegateHeight(QQuickItem* item) {
     if (!item)
         return 0;
 
-    auto* attached = qobject_cast<LazyGridViewAttached*>(qmlAttachedPropertiesObject<LazyGridView>(item, false));
+    const auto* attached = qobject_cast<LazyGridViewAttached*>(qmlAttachedPropertiesObject<LazyGridView>(item, false));
     if (attached && attached->preferredHeight() >= 0)
         return attached->preferredHeight();
 
@@ -513,11 +514,11 @@ void LazyGridView::updatePolish() {
                 entry.readyDelayStarted = true;
                 auto* item = entry.item;
                 QTimer::singleShot(m_readyDelay, this, [this, item] {
-                    auto indexIt = m_itemToIndex.find(item);
+                    const auto indexIt = m_itemToIndex.find(item);
                     if (indexIt == m_itemToIndex.end())
                         return;
                     const int idx = indexIt.value();
-                    auto it = m_delegates.find(idx);
+                    const auto it = m_delegates.find(idx);
                     if (it == m_delegates.end() || it->item != item || !it->pendingInsert)
                         return;
 
@@ -911,8 +912,8 @@ void LazyGridView::positionItem(DelegateEntry& entry) {
         entry.springVal[GeomY] = item->y();
         entry.springVal[GeomW] = item->width();
         entry.springVal[GeomH] = item->height();
-        for (int i = 0; i < GeomCount; ++i)
-            entry.springVel[i] = 0;
+        for (double& v : entry.springVel)
+            v = 0;
         entry.animating = true;
     }
     for (int i = 0; i < GeomCount; ++i)
@@ -1002,7 +1003,7 @@ void LazyGridView::syncDelegates() {
     QVector<DelegateEntry> removedEntries;
     removedEntries.reserve(std::min(destroyBudget, static_cast<int>(toRemove.size())));
     int destroyed = 0;
-    for (int idx : toRemove) {
+    for (const int idx : toRemove) {
         if (destroyed >= destroyBudget)
             break;
         auto entry = m_delegates.take(idx);
@@ -1026,7 +1027,7 @@ void LazyGridView::syncDelegates() {
     // Batch create
     const int createBudget = m_asynchronous ? ASYNC_BATCH_CREATE : static_cast<int>(toCreate.size());
     int created = 0;
-    for (int i : toCreate) {
+    for (const int i : toCreate) {
         if (created >= createBudget)
             break;
 
@@ -1082,7 +1083,7 @@ void LazyGridView::syncDelegates() {
             entry.item->setHeight(entry.springVal[GeomH]);
 
             m_itemToIndex.insert(entry.item, i);
-            m_delegates.insert(i, std::move(entry));
+            m_delegates.insert(i, entry);
             ++created;
         }
     }
@@ -1157,12 +1158,12 @@ LazyGridView::DelegateEntry LazyGridView::createDelegate(int modelIndex) {
     // Measure the initial height, then keep tracking it.
     applyMeasuredHeight(modelIndex, delegateHeight(entry.item));
 
-    auto onHeightChanged = [this, item = entry.item] {
-        auto indexIt = m_itemToIndex.find(item);
+    const auto onHeightChanged = [this, item = entry.item] {
+        const auto indexIt = m_itemToIndex.find(item);
         if (indexIt == m_itemToIndex.end())
             return;
         const int idx = indexIt.value();
-        auto delegateIt = m_delegates.find(idx);
+        const auto delegateIt = m_delegates.find(idx);
         if (delegateIt == m_delegates.end() || delegateIt->item != item)
             return;
         applyMeasuredHeight(idx, delegateHeight(item));
@@ -1170,7 +1171,8 @@ LazyGridView::DelegateEntry LazyGridView::createDelegate(int modelIndex) {
 
     connect(entry.item, &QQuickItem::implicitHeightChanged, this, onHeightChanged);
 
-    auto* attached = qobject_cast<LazyGridViewAttached*>(qmlAttachedPropertiesObject<LazyGridView>(entry.item, false));
+    const auto* attached =
+        qobject_cast<LazyGridViewAttached*>(qmlAttachedPropertiesObject<LazyGridView>(entry.item, false));
     if (attached)
         connect(attached, &LazyGridViewAttached::preferredHeightChanged, this, onHeightChanged);
 
@@ -1284,14 +1286,14 @@ void LazyGridView::onRowsInserted(const QModelIndex& parent, int first, int last
     // Shift existing delegate indices at or after the insertion point.
     QHash<int, DelegateEntry> shifted;
     for (auto it = m_delegates.begin(); it != m_delegates.end(); ++it) {
-        int newIdx = it.key() >= first ? it.key() + insertCount : it.key();
-        auto entry = std::move(it.value());
+        const int newIdx = it.key() >= first ? it.key() + insertCount : it.key();
+        auto entry = it.value();
         entry.modelIndex = newIdx;
         if (entry.item) {
             entry.item->setProperty("index", newIdx);
             m_itemToIndex[entry.item] = newIdx;
         }
-        shifted.insert(newIdx, std::move(entry));
+        shifted.insert(newIdx, entry);
     }
     m_delegates = std::move(shifted);
 
@@ -1324,7 +1326,7 @@ void LazyGridView::onRowsAboutToBeRemoved(const QModelIndex& parent, int first, 
 
             startExitAnimation(entry.item);
 
-            auto* item = entry.item;
+            const auto* item = entry.item;
             QTimer::singleShot(m_removeDuration, this, [this, item] {
                 for (auto it = m_dyingDelegates.begin(); it != m_dyingDelegates.end(); ++it) {
                     if (it->item == item) {
@@ -1358,14 +1360,14 @@ void LazyGridView::onRowsRemoved(const QModelIndex& parent, int first, int last)
     // Shift remaining delegate indices down.
     QHash<int, DelegateEntry> shifted;
     for (auto it = m_delegates.begin(); it != m_delegates.end(); ++it) {
-        int newIdx = it.key() > last ? it.key() - removeCount : it.key();
-        auto entry = std::move(it.value());
+        const int newIdx = it.key() > last ? it.key() - removeCount : it.key();
+        auto entry = it.value();
         entry.modelIndex = newIdx;
         if (entry.item) {
             entry.item->setProperty("index", newIdx);
             m_itemToIndex[entry.item] = newIdx;
         }
-        shifted.insert(newIdx, std::move(entry));
+        shifted.insert(newIdx, entry);
     }
     m_delegates = std::move(shifted);
 
@@ -1392,7 +1394,7 @@ void LazyGridView::onRowsMoved(const QModelIndex& parent, int start, int end, co
     // Remap delegate indices to match the new model order.
     QHash<int, DelegateEntry> remapped;
     for (auto it = m_delegates.begin(); it != m_delegates.end(); ++it) {
-        int oldIdx = it.key();
+        const int oldIdx = it.key();
         int newIdx = oldIdx;
 
         if (oldIdx >= start && oldIdx <= end) {
@@ -1404,13 +1406,13 @@ void LazyGridView::onRowsMoved(const QModelIndex& parent, int start, int end, co
                 newIdx += count;
         }
 
-        auto entry = std::move(it.value());
+        auto entry = it.value();
         entry.modelIndex = newIdx;
         if (entry.item) {
             entry.item->setProperty("index", newIdx);
             m_itemToIndex[entry.item] = newIdx;
         }
-        remapped.insert(newIdx, std::move(entry));
+        remapped.insert(newIdx, entry);
     }
     m_delegates = std::move(remapped);
 

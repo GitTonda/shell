@@ -229,7 +229,7 @@ private:
         GeomY,
         GeomW,
         GeomH,
-        GeomCount
+        GeomCount,
     };
 
     struct DelegateEntry {

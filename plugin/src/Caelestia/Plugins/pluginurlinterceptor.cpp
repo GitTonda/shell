@@ -69,7 +69,7 @@ void PluginUrlInterceptor::setRoots(const QStringList& roots) {
 
     next.removeDuplicates();
 
-    QMutexLocker locker(&m_mutex);
+    QMutexLocker const locker(&m_mutex);
     m_roots = std::move(next);
 }
 
@@ -79,7 +79,7 @@ QUrl PluginUrlInterceptor::intercept(const QUrl& url, DataType type) {
 
     const auto path = url.toLocalFile();
 
-    QMutexLocker locker(&m_mutex);
+    QMutexLocker const locker(&m_mutex);
     for (const auto& root : std::as_const(m_roots))
         if (path.startsWith(root))
             return m_seal;

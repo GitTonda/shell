@@ -267,7 +267,7 @@ QStringList Plugins::discoverPluginDirs() const {
 
     const auto roots = searchRoots();
     for (const auto& root : roots) {
-        QDir dir(root);
+        const QDir dir(root);
         if (!dir.exists())
             continue;
 
@@ -367,8 +367,8 @@ void Plugins::rescan(bool force) {
         conflicting.append(plugin);
     }
 
-    m_plugins = result;
-    m_conflictingPlugins = conflicting;
+    m_plugins = std::move(result);
+    m_conflictingPlugins = std::move(conflicting);
 
     // After the id grouping, so a plugin caught in a clash registers nothing
     updateModules(force);

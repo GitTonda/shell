@@ -138,7 +138,7 @@ void PluginManifest::parse() {
                                         "may not start with a digit")
                              .arg(author);
         else if (!entryPointError.isEmpty())
-            parseError = entryPointError;
+            parseError = std::move(entryPointError);
         else if (!satisfiesRequirement(requirement, parseVersion(QStringLiteral(CAELESTIA_VERSION))))
             parseError = QStringLiteral("Requires Caelestia %1 (current is %2)")
                              .arg(requirement, QStringLiteral(CAELESTIA_VERSION));
@@ -146,7 +146,7 @@ void PluginManifest::parse() {
 
     // Set before the field assignments so anything reacting to those signals already observes
     // the new validity rather than the previous pass's.
-    m_parseError = parseError;
+    m_parseError = std::move(parseError);
 
     // Assign values to fields
 #define ASSIGN(field, value, sig)                                                                                      \
@@ -156,7 +156,7 @@ void PluginManifest::parse() {
     }
 
     if (m_id != id) {
-        m_id = id;
+        m_id = std::move(id);
         emit idChanged();
         emit moduleUriChanged();
     }
