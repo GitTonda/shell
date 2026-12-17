@@ -70,7 +70,61 @@ PageBase {
             plugins: root.installedPlugins
         }
 
-        // TODO: browse section once there is a plugin registry to install from
+        // Install from a git URL. There is no registry to browse, so this is the store.
+        SectionHeader {
+            text: Tr.tr("Install from URL")
+            color: Colours.palette.m3onSurface
+            font: Tokens.font.title.medium
+        }
+
+        TextFieldRow {
+            id: urlRow
+
+            first: true
+            label: Tr.tr("Git repository")
+            subtext: Tr.tr("Plugins run code inside your shell: install only from sources you trust")
+            errorText: Tr.tr("Use an https://, git@ or file:/// URL")
+            placeholderText: "https://github.com/owner/plugin"
+            validate: url => PluginInstaller.isValidUrl(url)
+
+            Connections {
+                target: urlRow.field
+
+                function onAccepted(): void {
+                    if (!installRow.disabled)
+                        PluginInstaller.install(installRow.url);
+                }
+            }
+        }
+
+        RowButton {
+            id: installRow
+
+            readonly property string url: urlRow.field.text.trim()
+            readonly property bool forInstall: PluginInstaller.action === "install"
+
+            Layout.fillWidth: true
+            last: true
+            icon: PluginInstaller.busy && forInstall ? "hourglass_top" : "download"
+            text: PluginInstaller.busy && forInstall ? Tr.tr("Installing %1…").arg(PluginInstaller.target) : url && PluginInstaller.nameFor(url) ? Tr.tr("Install into %1").arg(`plugins/${PluginInstaller.nameFor(url)}`) : Tr.tr("Install")
+            subtext: forInstall && PluginInstaller.message ? PluginInstaller.message : Tr.tr("Cloned into ~/.local/share/caelestia/plugins, then listed above, disabled")
+            subLabel.color: forInstall && PluginInstaller.failed ? Colours.palette.m3error : Colours.palette.m3outline
+            disabled: PluginInstaller.busy || !PluginInstaller.isValidUrl(url) || !PluginInstaller.nameFor(url)
+            onClicked: {
+                if (disabled)
+                    return;
+                PluginInstaller.install(url);
+            }
+        }
+
+        Connections {
+            target: PluginInstaller
+
+            function onFinished(action: string, target: string, ok: bool): void {
+                if (action === "install" && ok)
+                    urlRow.clear();
+            }
+        }
 
         // Repeater {
         //     model: root.enabledList
